@@ -532,12 +532,6 @@ def assert_parameter_prior_parameters_are_valid(
                         f"{type_col} in {with_default_parameters}.")
                 # empty parameters fine
                 continue
-            # parse parameters
-            try:
-                pars = tuple([float(val) for val in pars_str.split(';')])
-            except ValueError:
-                raise AssertionError(
-                    f"Could not parse prior parameters '{pars_str}'.")
             # all distributions take 2 parameters
             if len(pars) != 2:
                 raise AssertionError(
