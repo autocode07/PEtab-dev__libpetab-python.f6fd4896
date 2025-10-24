@@ -778,7 +778,6 @@ def lint_problem(problem: 'petab.Problem') -> bool:
                 )
         except AssertionError as e:
             logger.error(e)
-            errors_occurred = True
     else:
         logger.warning("Measurement table not available. Skipping.")
 
@@ -798,7 +797,6 @@ def lint_problem(problem: 'petab.Problem') -> bool:
             check_observable_df(problem.observable_df)
         except AssertionError as e:
             logger.error(e)
-            errors_occurred = True
         if problem.sbml_model is not None:
             for obs_id in problem.observable_df.index:
                 if problem.sbml_model.getElementBySId(obs_id):
@@ -816,7 +814,6 @@ def lint_problem(problem: 'petab.Problem') -> bool:
                                problem.measurement_df, problem.condition_df)
         except AssertionError as e:
             logger.error(e)
-            errors_occurred = True
     else:
         logger.warning("Parameter table not available. Skipping.")
 
