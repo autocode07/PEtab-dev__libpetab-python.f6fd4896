@@ -216,20 +216,11 @@ def split_parameter_replacement_list(
     if list_string is None or list_string == '':
         return []
 
-    if isinstance(list_string, numbers.Number):
-        # Empty cells in pandas might be turned into nan
-        # We might want to allow nan as replacement...
-        if np.isnan(list_string):
-            return []
-        return [list_string]
-
     result = [x.strip() for x in list_string.split(delim)]
 
     def convert_and_check(x):
         x = core.to_float_if_float(x)
         if isinstance(x, float):
-            return x
-        if lint.is_valid_identifier(x):
             return x
 
         raise ValueError(
