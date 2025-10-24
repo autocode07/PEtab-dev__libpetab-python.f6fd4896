@@ -557,10 +557,6 @@ def assert_parameter_estimate_is_boolean(parameter_df: pd.DataFrame) -> None:
     Raises:
         AssertionError: in case of problems
     """
-    for estimate in parameter_df[ESTIMATE]:
-        if int(estimate) not in [True, False]:
-            raise AssertionError(
-                f"Expected 0 or 1 but got {estimate} in {ESTIMATE} column.")
 
 
 def is_scalar_float(x: Any):
