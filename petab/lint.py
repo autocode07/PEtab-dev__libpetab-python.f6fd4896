@@ -333,8 +333,8 @@ def assert_all_parameters_present_in_parameter_df(
     extraneous = actual - allowed
 
     if missing:
-        raise AssertionError('Missing parameter(s) in parameter table: '
-                             + str(missing))
+        raise AssertionError(str(missing)
+                             + 'Missing parameter(s) in parameter table: ')
 
     if extraneous:
         raise AssertionError('Extraneous parameter(s) in parameter table: '
